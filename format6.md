@@ -24,5 +24,9 @@
 | **`Scanf.scanner`** | ('a, Scanf.Scanning.scanbuf, 'b, 'c, 'a -> 'd, 'd) format6 -> 'c | **'a** | scanbuf | 'b | 'c | **'a -> 'd** | **'d** | 'c |
 | `"%d %d"` | `let fmt = format_of_string "%d %d" in let _ = Scanf.sscanf "1 2" fmt (fun x y -> x = y) in fmt` | `int -> int -> bool` | `scanbuf` | `'_weak1` | `(int -> int -> bool) -> bool` | `(int -> int -> bool) -> bool` | `bool` |
 | `"%r %r"` | `let fmt = format_of_string "%r %r" in let _ = Scanf.sscanf "f1 b1" fmt scan_foo scan_bar (fun x y -> true) in fmt" in let _ = Scanf.sscanf "1 2" fmt (fun x y -> x = y) in fmt` | `int -> int -> bool` | `scanbuf` | `'_weak1` | `(int -> int -> bool) -> bool` | `(int -> int -> bool) -> bool` | `bool` |
-| **`Printf.ksprintf`** | `(string -> 'd) -> ('a, unit, string, 'd) format4 -> 'a` | | | | | | | |
+| **`Printf.printf`** | `('a, out_channel, unit) format` | 'a | out_channel | unit | unit | unit | unit | |
+| `"%d %d"` | `let fmt = format_of_string "%d %d" in let _ = Format.printf fmt 1 2 in fmt` | `int -> int -> unit` | `unit` | `string` | `string` | `string` | `int` |
+| **`Printf.ksprintf`** | `(string -> 'd) -> ('a, unit, string, 'd) format4 -> 'a` | 'a | unit | string | string | string | 'd | |
 | `"%d %d"` | `let fmt = format_of_string "%d %d" in let _ = Printf.ksprintf String.length fmt 1 2 in fmt` | `int -> int -> int` | `unit` | `string` | `string` | `string` | `int` |
+| `"%a %a"` | `let fmt = format_of_string "%a %a" in let _ = Printf.printf fmt out_foo F1 out_bar B1 in fmt` | `(out_channel -> foo -> unit) -> foo -> (out_channel -> bar -> unit) -> bar -> unit` | `out_channel` | `unit` | `unit` | `unit` | `unit` |
+| `"%a %a"` | `let fmt = format_of_string "%a %a" in let _ = Format.printf fmt pp_foo F1 pp_bar B1 in fmt` | `(Format.formatter -> foo -> unit) -> foo -> (Format.formatter -> bar -> unit) -> bar -> unit` | `Format.formatter` | `unit` | `unit` | `unit` | `unit` |
