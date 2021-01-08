@@ -14,4 +14,7 @@
 | `Scanf` | | `'functional_type` is also the type of _receiver function_ | a polymorphic reader, which reads value of `'t`  has type `'low_level_device -> 't`  | n/a | `'poly_reader_sequence` is the type of sequence of polymorphic readers required by all the `%r`| the result type of `'poly_reader_functional_type` | the result type of the _receiver function_ for scanf-like functions | |
 | | | | | | | | | |
 | Examples `fmt` | omit `CamlinternalFormatBasics` for simplicity | | | | | | | |
-| `("%d" : _ format6)` | `Format (Int (Int_d, No_padding, No_precision, End_of_format), "%d")` | | | | | | | |
+| `("%d" : _ format6)` | `Format (Int (Int_d, No_padding, No_precision, End_of_format), "%d")` | int -> 'a | 'b | 'c | 'd | 'd | 'a | |
+| `("%d %d" : _ format6)` | `Format (Int (Int_d, No_padding, No_precision, Char_literal ( , Int (Int_d, No_padding, No_precision, End_of_format))), "%d %d")` | int -> int -> 'a | 'b | 'c | 'd | 'd | 'a | |
+| `("%a" : _ format6)` | `Format (Alpha End_of_format, "%a")` | ('a -> 'b -> 'c) -> 'b -> 'd | 'a | 'c | 'e | 'e | 'd | |
+| `("%a %a" : _ format6)` | `Format (Alpha (Char_literal ( , Alpha End_of_format)), "%a %a")` | ('a -> 'b -> 'c) -> 'b -> ('a -> 'd -> 'c) -> 'd -> 'e | 'a | 'c | 'f | 'f | 'e | |
