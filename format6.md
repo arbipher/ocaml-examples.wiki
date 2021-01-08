@@ -8,8 +8,8 @@
 | `Printf` | | | | | | | | |
 | `Scanf` | | | | | | | | |
 | `Format` | | | | | | | | |
-| Paper | | 'functional_type | | | | | | |
-| Paper | | 'argument_sequence -> 'result_type | | | | | | |
+| Paper | | `'functional_type = 'argument_sequence -> 'result_type` | | | | | | |
+| | | where `'argument_sequence` is the sequence of arguments to print or value to read | | | | | | |
 | `Printf` | | | | | | | | |
-| `Scanf` | | | | | | | | |
+| `Scanf` | `'functional_type` is also the type of _receiver function_ | | | | | | | |
 | | | | | | | | | |
