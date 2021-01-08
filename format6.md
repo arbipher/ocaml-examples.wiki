@@ -18,3 +18,5 @@
 | `("%d %d" : _ format6)` | `Format (Int (Int_d, No_padding, No_precision, Char_literal ( , Int (Int_d, No_padding, No_precision, End_of_format))), "%d %d")` | int -> int -> 'a | 'b | 'c | 'd | 'd | 'a | |
 | `("%a" : _ format6)` | `Format (Alpha End_of_format, "%a")` | ('a -> 'b -> 'c) -> 'b -> 'd | 'a | 'c | 'e | 'e | 'd | |
 | `("%a %a" : _ format6)` | `Format (Alpha (Char_literal ( , Alpha End_of_format)), "%a %a")` | ('a -> 'b -> 'c) -> 'b -> ('a -> 'd -> 'c) -> 'd -> 'e | 'a | 'c | 'f | 'f | 'e | |
+| `Scanf.sscanf` | `string -> ('a, 'b, 'c, 'd) Scanf.scanner` | | | | | | | |
+| `"%d %d"` | `let fmt = format_of_string "%d %d" in let _ = Scanf.sscanf "1 2" fmt (fun x y -> x = y) in fmt` | `int -> int -> bool` | `scanbuf` | `'_weak1` | `(int -> int -> bool) -> bool` | `(int -> int -> bool) -> bool` | `bool` |
