@@ -9,6 +9,6 @@
 | `Scanf` | | | | | | | | |
 | `Format` | | | | | | | | |
 | Paper | | `'functional_type = 'argument_sequence -> 'result_type` | `'low_level_device` | `'poly_printer_result` | `'poly_reader_functional_type = 'poly_reader_sequence -> 'poly_reader_result` | `'poly_reader_result` | `'result_type` | |
-| `Printf` | | where `'argument_sequence` is the type of sequence of arguments to print or value to read  | input device | `%a` or `%t`, hence a polymorphic pretty-printer, which prints value of `'t` has type `'low_level_device -> 't -> 'poly_printer_result` | n/a | n/a | | |
-| `Scanf` | | `'functional_type` is also the type of _receiver function_ | output_device | n/a | where `'poly_reader_sequence` is the type of sequence of polymorphic readers required by all the `%r` | | | |
+| `Printf` | | where `'argument_sequence` is the type of sequence of arguments to print or value to read  | a polymorphic pretty-printer, which prints value of `'t` has type `'low_level_device -> 't -> 'poly_printer_result`  | `%a` or `%t`| n/a | n/a | | |
+| `Scanf` | | `'functional_type` is also the type of _receiver function_ | a polymorphic reader, which reads value of `'t`  has type `'low_level_device -> 't`  | n/a | `'poly_reader_sequence` is the type of sequence of polymorphic readers required by all the `%r`| the result type of `'poly_reader_functional_type` | | |
 | | | | | | | | | |
