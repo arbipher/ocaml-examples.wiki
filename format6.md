@@ -1,7 +1,9 @@
-Welcome to the ocaml-examples wiki!
-
-| Value or type | Description | 'a | 'b | 'c | 'd | 'e | 'f | rest type |
+| Value or type | Note | 'a | 'b | 'c | 'd | 'e | 'f | rest type |
 | ------------- | ----------- | -- | -- | -- | -- | -- | -- | --------- |
+| `format` | format3 | -- | -- | -- | -- | -- | -- | --------- |
+| `format4` | | -- | -- | -- | -- | -- | -- | --------- |
+| `format6` | | -- | -- | -- | -- | -- | -- | --------- |
+| `Scanf.scanner` | | -- | -- | -- | -- | -- | -- | --------- |
 | Manual | | | | | | | | |
 | `Printf` | | | | | | | | |
 | `Scanf` | | | | | | | | |
