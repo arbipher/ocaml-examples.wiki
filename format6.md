@@ -8,7 +8,7 @@
 | `Printf` | | | | | | | | |
 | `Scanf` | | | | | | | | |
 | `Format` | | | | | | | | |
-| Paper | | `'functional_type = 'argument_sequence -> 'result_type` where `'argument_sequence` is the sequence of arguments to print or value to read | 'low_level_device | | | | | |
-| `Printf` | | | input device | | | | | |
-| `Scanf` | | `'functional_type` is also the type of _receiver function_ | output_device | | | | | |
+| Paper | | `'functional_type = 'argument_sequence -> 'result_type` where `'argument_sequence` is the sequence of arguments to print or value to read | 'low_level_device | 'poly_printer_result | | | | |
+| `Printf` | | | input device | `%a` or `%t`, hence a polymorphic pretty-printer, which prints value of `'t` has type `'low_level_device -> 't -> 'poly_printer_result` | | | | |
+| `Scanf` | | `'functional_type` is also the type of _receiver function_ | output_device | `%r` | | | | |
 | | | | | | | | | |
