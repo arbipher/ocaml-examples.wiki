@@ -1,9 +1,9 @@
 | Value or type | Note | 'a | 'b | 'c | 'd | 'e | 'f | rest type |
 | ------------- | ----------- | -- | -- | -- | -- | -- | -- | --------- |
-| `format` | format3 | -- | -- | -- | -- | -- | -- | --------- |
-| `format4` | | -- | -- | -- | -- | -- | -- | --------- |
-| `format6` | | -- | -- | -- | -- | -- | -- | --------- |
-| `Scanf.scanner` | | -- | -- | -- | -- | -- | -- | --------- |
+| `format6` | | 'a | 'b | 'c | 'd | 'e | 'f | --------- |
+| `format` | `('a, 'b, 'c, 'c) format4` | 'a | 'b | 'c | 'c | 'c | 'c | |
+| `format4` | `('a, 'b, 'c, 'c, 'c, 'd) format6` | 'a | 'b | 'c | 'c | 'c | 'd | --------- |
+| `Scanf.scanner` | `('a, Scanf.Scanning.scanbuf, 'b, 'c, 'a -> 'd, 'd) format6 -> 'c` | **'a** | scanbuf | 'b | 'c | **'a -> 'd** | **'d** | 'c |
 | Manual | | | | | | | | |
 | `Printf` | | | | | | | | |
 | `Scanf` | | | | | | | | |
