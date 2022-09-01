@@ -1,3 +1,10 @@
+~test~
+
+~~test~~
+
+~/.bash is not ~/.profile
+
+
 | Value or type | Note | 'a | 'b | 'c | 'd | 'e | 'f | rest type |
 | ------------- | ----------- | -- | -- | -- | -- | -- | -- | --------- |
 | **Definitions** | | | | | | | | |
